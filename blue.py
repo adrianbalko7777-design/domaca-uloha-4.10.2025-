@@ -1,8 +1,11 @@
-import unittest
+from PIL import Image
 
-class MyTestCase(unittest.TestCase):
-    def test_something(self):
-        self.assertEqual(True, False)  # add assertion here
 
-if __name__ == '__main__':
-    unittest.main()
+pic = Image.open('les.jpg')
+pixels = pic.load()
+for y in range(pic.size[1]):
+   for x in range(pic.size[0]):
+       temp = pixels[x,y] #(343,151,155)
+       pixels[x,y] = (0,0,temp[0])
+
+pic.show()
